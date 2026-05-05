@@ -1,0 +1,26 @@
+app:
+  id: ari:cloud:ecosystem::app/392177dc-2760-4906-8b34-2e0f214f9891
+  runtime:
+    name: nodejs22.x
+
+modules:
+  jira:issuePanel:
+    - key: my-first-forge-app-issue-panel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: "Issue Details Panel"
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:issue:jira
+    - read:jira-work
