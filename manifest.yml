@@ -9,10 +9,19 @@ modules:
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
       route: space-info-page
       resource: main
+      resolver:
+        function: resolver
       render: native
       title: "Space Info Page"
+  function:
+    - key: resolver
+      handler: index.handler
 
 resources:
   - key: main
     path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:space:confluence
 
