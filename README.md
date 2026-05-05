@@ -1,14 +1,11 @@
-# Ứng dụng Forge Jira Issue Panel
+# Ứng dụng Forge Confluence Space Page
 
-Ứng dụng Forge này thêm module `jira:issuePanel` và hiển thị thông tin issue từ Jira REST API:
-- `summary`
-- `status`
-- `assignee`
+Ứng dụng Forge này thêm module `confluence:spacePage` và hiển thị thông tin Space trong Confluence sidebar.
 
 Ứng dụng sử dụng:
 - UI Kit (`@forge/react`)
-- Resolver chạy trên Node.js runtime (`nodejs22.x`)
-- Jira scopes: `read:issue:jira`, `read:jira-work`
+- Node.js runtime (`nodejs22.x`)
+- `useProductContext()` để lấy `spaceKey` (không hardcode)
 
 ## Yêu cầu trước khi chạy
 
@@ -17,7 +14,7 @@
 npm install -g @forge/cli
 forge login
 ```
-- Có quyền truy cập vào một Jira Cloud site để cài Forge app.
+- Có quyền truy cập vào một Confluence Cloud site để cài Forge app.
 
 ## Cài đặt và chạy
 
@@ -30,8 +27,8 @@ forge install
 ```
 
 Khi `forge install` hỏi thông tin, chọn:
-- Product: `Jira`
-- Installation context: Jira site của bạn
+- Product: `Confluence`
+- Installation context: Confluence site của bạn
 
 ## Phát triển local
 
@@ -47,8 +44,7 @@ Sau khi thay đổi code:
 
 ## Cách sử dụng
 
-1. Mở bất kỳ Jira issue nào trong site đã cài app.
-2. Mở **Issue Details Panel** trong màn hình issue.
-3. Panel sẽ tải `summary`, `status`, và `assignee` từ Jira API.
-4. Khi đang gọi API, panel hiển thị spinner.
-5. Nếu API lỗi, panel hiển thị `SectionMessage` dạng lỗi.
+1. Mở một Space bất kỳ trong site Confluence đã cài app.
+2. Trong Space sidebar, mở mục **Space Info Page**.
+3. Trang hiển thị `spaceKey` lấy trực tiếp từ `useProductContext()`.
+4. Nếu không có context Space, trang sẽ hiển thị `SectionMessage` cảnh báo.
